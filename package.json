@@ -34,19 +34,19 @@
     "server:help": "bash deploy/help.sh"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "concurrently": "^8.0.0",
-    "typescript": "^5.4.0",
-    "wait-on": "^7.0.0",
-    "@tagger/ui": "workspace:*"
+    "@tagger/ui": "workspace:*",
+    "@types/node": "^22.20.7",
+    "concurrently": "^10.1.0",
+    "typescript": "^5.9.3",
+    "wait-on": "^9.5.1"
   },
   "dependencies": {
-    "@types/papaparse": "^5.3.14",
-    "papaparse": "^5.4.1",
-    "pg": "^8.22.0",
-    "ssh2": "^1.17.0",
     "@tagger/core": "workspace:*",
-    "@tagger/desktop": "workspace:*"
+    "@tagger/desktop": "workspace:*",
+    "@types/papaparse": "^5.5.2",
+    "papaparse": "^5.7.1",
+    "pg": "^8.23.1",
+    "ssh2": "^1.17.0"
   },
   "build": {
     "appId": "io.github.wonderwall1995.dbviewer-tagger",

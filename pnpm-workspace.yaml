@@ -15,3 +15,16 @@ allowBuilds:
   electron: true
   esbuild: true
   ssh2: true
+
+# 보안 권고(pnpm audit, 2026-12-11) 대응. 상위 패키지가 아직 취약한 범위를 고정한 하위 의존성만 올린다.
+# 상위 패키지(electron-builder 등)가 고친 버전을 내면 해당 항목을 지운다.
+overrides:
+  tar@<8.0.2: ^8.1.7                       # electron-builder > app-builder-lib, node-gyp
+  minimatch@>=9.0.0 <11.0.8: ^11.0.8       # app-builder-lib, @electron/universal (9·10·11은 같은 API)
+  '@electron/asar@<4.0.0': ^4.3.4          # app-builder-lib(동적 import). 4.x는 고친 glob·minimatch를 쓴다
+  '@electron/universal@<3.0.0': ^3.0.6     # macOS universal 빌드. asar 4와 짝인 버전
+  # Squirrel.Windows 설치본 모듈. 이 프로젝트의 Windows 대상은 nsis라 쓰지 않으며,
+  # 하위의 temp > rimraf 2 > glob 7(취약)을 끌어온다. Squirrel 대상을 쓰려면 이 줄을 지운다.
+  electron-builder-squirrel-windows: '-'
+minimumReleaseAgeExclude:
+  - tar@8.1.7

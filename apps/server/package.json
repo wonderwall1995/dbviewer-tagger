@@ -13,8 +13,8 @@
     "@tagger/core": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
+    "@types/node": "^22.20.7",
     "esbuild": "^0.28.2",
-    "typescript": "^5.4.0"
+    "typescript": "^5.9.3"
   }
 }
