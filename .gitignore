@@ -21,7 +21,9 @@ access.json
 # ── 개발 모드 작업 폴더 (저장소 루트만) ─────────────────────────────────
 # 개발 모드에서는 저장소 루트가 작업 폴더라서, 앱이 여기에 데이터를 쓴다.
 # 견본(samples/workspace/ 아래의 같은 이름 폴더)은 올라가야 하므로 앞에 /를 붙여 루트만 막는다.
-/docs/
+# docs/ai/는 앱 데이터가 아닌 개발 기록(private-harness 연결)이므로 예외로 올린다.
+/docs/*
+!/docs/ai/
 /local/
 /DB-downloads/
 /S3-downloads/
